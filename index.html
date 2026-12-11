@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY BRAND | Premium Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#faf9f6;color:#171717}
+header{background:#111;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin-left:14px;font-size:13px}
+.hero{background:#171717;color:white;padding:65px 22px;text-align:center}
+.hero h1{font-size:38px;margin:10px}
+.hero p{color:#ddd}
+.btn{background:#d7c19a;color:#111;padding:13px 25px;border:0;font-weight:bold;cursor:pointer}
+h2{text-align:center;margin:35px 0 20px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:15px}
+.card{background:white;padding:12px;border-radius:8px;text-align:center}
+.photo{height:145px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:55px}
+.card h3{font-size:16px}
+.price{font-weight:bold}
+.card button{background:#171717;color:white;border:0;padding:11px;width:100%;cursor:pointer}
+footer{background:#111;color:white;text-align:center;padding:25px;margin-top:40px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr);padding:25px 7%}.hero{padding:100px 20px}.hero h1{font-size:55px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MY BRAND</div>
+<nav><a href="#">HOME</a><a href="#shop">SHOP</a><a href="#contact">CONTACT</a></nav>
+</header>
+<section class="hero">
+<p>WELCOME TO OUR STORE</p>
+<h1>Style Meets Quality.</h1>
+<p>Discover products made with care.</p>
+<button class="btn" onclick="document.getElementById('shop').scrollIntoView()">SHOP NOW</button>
+</section>
+<h2 id="shop">Our Collection</h2>
+<div class="products" id="products"></div>
+<footer id="contact">
+<h3>MY BRAND</h3>
+<p>Quality you can trust.</p>
+<p>Contact: your-email@example.com</p>
+<p>© 2026 MY BRAND</p>
+</footer>
+<script>
+const items=[
+{name:"Premium Collection",price:999,emoji:"👕"},
+{name:"Lifestyle Product",price:799,emoji:"👜"},
+{name:"Daily Essentials",price:499,emoji:"⌚"},
+{name:"Special Collection",price:1299,emoji:"👟"}
+];
+let cart=[];
+const container=document.getElementById("products");
+items.forEach((item,i)=>{
+container.innerHTML+=`<div class="card">
+<div class="photo">${item.emoji}</div>
+<h3>${item.name}</h3>
+<p class="price">₹${item.price}</p>
+<button onclick="addCart(${i})">ADD TO CART</button>
+</div>`;
+});
+function addCart(i){
+cart.push(items[i]);
+alert("Added to cart! Total items: "+cart.length);
+}
+</script>
+</body>
+                                                   </html>
+                                                   
