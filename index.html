@@ -149,12 +149,9 @@ checkout(cart);
 function checkout(items){
 const amount=items.reduce((sum,p)=>sum+p.price,0);
 
-if(UPI_ID==="YOUR_UPI_ID_HERE"){
-alert("Please add your FamPay UPI ID in the code first.");
-return;
-}
+  const UPI_ID = "8929130641@fam";
 
-const name=prompt("Enter your name:");
+  const name=prompt("Enter your name:");
 if(!name)return;
 
 const phone=prompt("Enter your mobile number:");
@@ -165,7 +162,7 @@ const details=items.map(p=>p.name).join(", ");
 const message="TOOFITT Order: "+details+
 " | Customer: "+name+" | Phone: "+phone;
 
-const url="upi://pay?pa="+encodeURIComponent(UPI_ID)+
+  const url="upi://pay?pa="+encodeURIComponent(UPI_ID)+
 "&pn="+encodeURIComponent("TOOFITT")+
 "&am="+amount+
 "&cu=INR&tn="+encodeURIComponent(message);
