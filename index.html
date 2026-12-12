@@ -4,69 +4,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOOFITT | Premium Store</title>
+<title>TOOFITT | Gym Equipment Store</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#faf9f6;color:#171717}
-header{background:#111;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;letter-spacing:3px}
-nav a{color:white;text-decoration:none;margin-left:14px;font-size:13px}
-.hero{background:#171717;color:white;padding:65px 22px;text-align:center}
-.hero h1{font-size:38px;margin:10px}
-.hero p{color:#ddd}
-.btn{background:#d7c19a;color:#111;padding:13px 25px;border:0;font-weight:bold;cursor:pointer}
-h2{text-align:center;margin:35px 0 20px}
+body{margin:0;font-family:Arial;background:#101010;color:white}
+header{background:#080808;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;letter-spacing:3px;color:#ff3030}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{text-align:center;padding:75px 15px;background:linear-gradient(135deg,#190000,#171717)}
+.hero h1{font-size:42px;margin:15px}
+.hero span{color:#ff3030}
+.hero p{color:#ccc;font-size:18px}
+.btn{background:#e32636;color:white;border:0;padding:13px 22px;border-radius:5px;font-weight:bold;cursor:pointer}
+h2{text-align:center;margin:35px 0;color:#ff3030}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:15px}
-.card{background:white;padding:12px;border-radius:8px;text-align:center}
-.photo{height:145px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:55px}
-.card h3{font-size:16px}
-.price{font-weight:bold}
-.card button{background:#171717;color:white;border:0;padding:11px;width:100%;cursor:pointer}
-footer{background:#111;color:white;text-align:center;padding:25px;margin-top:40px}
-@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr);padding:25px 7%}.hero{padding:100px 20px}.hero h1{font-size:55px}}
+.card{background:#202020;padding:14px;border:1px solid #444;border-radius:10px;text-align:center}
+.photo{background:#292929;border-radius:8px;padding:24px;font-size:65px}
+.card h3{margin:12px 0}
+.price{color:#ff4545;font-size:20px;font-weight:bold}
+.condition{font-size:12px;color:#ccc}
+.card button{margin:5px}
+.cart{background:#202020;margin:18px;padding:20px;border-radius:10px}
+.cart p{border-bottom:1px solid #444;padding:8px}
+footer{text-align:center;background:#080808;padding:25px;color:#aaa}
+@media(min-width:700px){
+.products{grid-template-columns:repeat(4,1fr);padding:25px 5%}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">TOOFITT</div>
-<nav><a href="#">HOME</a><a href="#shop">SHOP</a><a href="#contact">CONTACT</a></nav>
+<nav>
+<a href="#home">HOME</a>
+<a href="#shop">SHOP</a>
+<a href="#cart">CART</a>
+</nav>
 </header>
-<section class="hero">
-<p>WELCOME TO OUR STORE</p>
-<h1>Style Meets Quality.</h1>
-<p>Discover products made with care.</p>
-<button class="btn" onclick="document.getElementById('shop').scrollIntoView()">SHOP NOW</button>
+
+<section class="hero" id="home">
+<p>WELCOME TO TOOFITT</p>
+<h1>BUILD YOUR <span>STRENGTH.</span></h1>
+<p>Premium Gym Equipment at Great Prices</p>
+<a href="#shop"><button class="btn">SHOP NOW</button></a>
 </section>
-<h2 id="shop">Our Collection</h2>
+
+<h2 id="shop">OUR GYM COLLECTION</h2>
+
 <div class="products" id="products"></div>
-<footer id="contact">
-<h3>MY BRAND</h3>
-<p>Quality you can trust.</p>
-<p>Contact: your-email@example.com</p>
-<p>© 2026 MY BRAND</p>
+
+<section class="cart" id="cart">
+<h2>YOUR CART</h2>
+<div id="cartItems">Your cart is empty.</div>
+<h3>Total: ₹<span id="total">0</span></h3>
+<button class="btn" onclick="pay()">PAY NOW</button>
+</section>
+
+<footer>
+<h2>TOOFITT</h2>
+<p>Train Hard. Stay Strong.</p>
+<p>Contact us for orders and details.</p>
+<p>© 2026 TOOFITT. All Rights Reserved.</p>
 </footer>
+
 <script>
-const items=[
-{name:"Premium Collection",price:999,emoji:"👕"},
-{name:"Lifestyle Product",price:799,emoji:"👜"},
-{name:"Daily Essentials",price:499,emoji:"⌚"},
-{name:"Special Collection",price:1299,emoji:"👟"}
+
+// APNI FAMPAY UPI ID YAHAN DALO
+const UPI_ID = "YOUR_UPI_ID_HERE";
+
+// SAMPLE PRODUCTS AND PRICES
+// Apne asli prices yahan change karna.
+
+const products = [
+{name:"Dumbbell Set",price:999,icon:"🏋️"},
+{name:"Weight Plates",price:1499,icon:"⚫"},
+{name:"Barbell Rod",price:1199,icon:"💪"},
+{name:"Gym Bench",price:2499,icon:"🪑"},
+{name:"Resistance Bands",price:399,icon:"🔴"},
+{name:"Skipping Rope",price:199,icon:"🪢"},
+{name:"Gym Gloves",price:299,icon:"🥊"},
+{name:"Yoga Mat",price:499,icon:"🧘"},
+{name:"Kettlebell",price:899,icon:"🏋️"},
+{name:"Pull Up Bar",price:799,icon:"💪"},
+{name:"Wrist Support",price:249,icon:"🧤"},
+{name:"Gym Accessories",price:499,icon:"🎒"}
 ];
+
 let cart=[];
-const container=document.getElementById("products");
-items.forEach((item,i)=>{
-container.innerHTML+=`<div class="card">
-<div class="photo">${item.emoji}</div>
-<h3>${item.name}</h3>
-<p class="price">₹${item.price}</p>
-<button onclick="addCart(${i})">ADD TO CART</button>
-</div>`;
-});
-function addCart(i){
-cart.push(items[i]);
-alert("Added to cart! Total items: "+cart.length);
+
+function showProducts(){
+const box=document.getElementById("products");
+box.innerHTML=products.map((p,i)=>`
+<div class="card">
+<div class="photo">${p.icon}</div>
+<h3>${p.name}</h3>
+<p class="price">₹${p.price}</p>
+<p class="condition">Condition: Minor cosmetic scratches</p>
+<button class="btn" onclick="add(${i})">ADD TO CART</button>
+<button class="btn" onclick="buy(${i})">BUY NOW</button>
+</div>
+`).join("");
 }
+
+function add(i){
+cart.push(products[i]);
+updateCart();
+alert("Product added to cart!");
+}
+
+function updateCart(){
+const box=document.getElementById("cartItems");
+if(!cart.length){
+box.innerHTML="Your cart is empty.";
+}else{
+box.innerHTML=cart.map((p,i)=>`
+<p>${p.name} - ₹${p.price}
+<button onclick="removeItem(${i})">Remove</button></p>
+`).join("");
+}
+document.getElementById("total").innerText=
+cart.reduce((sum,p)=>sum+p.price,0);
+}
+
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+function buy(i){
+checkout([products[i]]);
+}
+
+function pay(){
+if(!cart.length){
+alert("Please add a product first!");
+return;
+}
+checkout(cart);
+}
+
+function checkout(items){
+const amount=items.reduce((sum,p)=>sum+p.price,0);
+
+if(UPI_ID==="YOUR_UPI_ID_HERE"){
+alert("Please add your FamPay UPI ID in the code first.");
+return;
+}
+
+const name=prompt("Enter your name:");
+if(!name)return;
+
+const phone=prompt("Enter your mobile number:");
+if(!phone)return;
+
+const details=items.map(p=>p.name).join(", ");
+
+const message="TOOFITT Order: "+details+
+" | Customer: "+name+" | Phone: "+phone;
+
+const url="upi://pay?pa="+encodeURIComponent(UPI_ID)+
+"&pn="+encodeURIComponent("TOOFITT")+
+"&am="+amount+
+"&cu=INR&tn="+encodeURIComponent(message);
+
+window.location.href=url;
+}
+
+showProducts();
 </script>
+
 </body>
-                                                   </html>
+  </html>
+
+                                
                                                    
